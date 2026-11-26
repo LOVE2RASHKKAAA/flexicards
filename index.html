@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlexiCards</title>
+<style>
+body{
+font-family:Arial,sans-serif;
+background:#0f172a;
+color:white;
+padding:20px;
+text-align:center;
+}
+h1{
+color:#38bdf8;
+}
+.card{
+background:#1e293b;
+padding:30px;
+border-radius:15px;
+margin:20px auto;
+max-width:400px;
+cursor:pointer;
+font-size:24px;
+}
+input{
+width:80%;
+padding:10px;
+margin:5px;
+}
+button{
+padding:10px 15px;
+margin:5px;
+background:#38bdf8;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<h1>FlexiCards</h1>
+
+<input id="front" placeholder="Recto">
+<input id="back" placeholder="Verso">
+<button onclick="addCard()">Ajouter</button>
+
+<div class="card" id="card">
+Clique pour commencer
+</div>
+
+<script>
+let cards=[];
+let index=0;
+let side='front';
+
+function addCard(){
+const front=document.getElementById('front').value;
+const back=document.getElementById('back').value;
+
+if(front && back){
+cards.push({front,back});
+document.getElementById('front').value='';
+document.getElementById('back').value='';
+
+if(cards.length===1){
+showCard();
+}
+}
+}
+
+function showCard(){
+if(cards.length===0)return;
+document.getElementById('card').textContent=cards[index].front;
+side='front';
+}
+
+document.getElementById('card').onclick=function(){
+if(cards.length===0)return;
+
+if(side==='front'){
+this.textContent=cards[index].back;
+side='back';
+}else{
+index=(index+1)%cards.length;
+this.textContent=cards[index].front;
+side='front';
+}
+}
+</script>
+
+</body>
+</html>
